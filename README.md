@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tone Text Generator
 
-## Getting Started
+A Next.js application that generates text with customizable tone parameters using OpenAI or Claude AI APIs.
 
-First, run the development server:
+## Features
 
+- 8 adjustable tone sliders: Friendly, Formal, Fantastical, Mysterious, Enthusiastic, Serious, Whimsical, and Dramatic
+- Support for both OpenAI (GPT-4) and Claude Sonnet 4.5 APIs
+- Easy API key input directly in the UI
+- Clean, minimal UI with no styling frameworks
+- Real-time text generation based on tone parameters
+
+## Setup
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Run the development server:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage
 
-## Learn More
+1. **Select your AI provider:**
+   - Choose either OpenAI (GPT-4) or Claude (Anthropic)
 
-To learn more about Next.js, take a look at the following resources:
+2. **Enter your API key:**
+   - For OpenAI: Get your API key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+   - For Claude: Get your API key from [console.anthropic.com](https://console.anthropic.com/)
+   - Paste your API key into the password field
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Configure your prompt:**
+   - Enter or modify the base text prompt (default: "Describe the nation of Scotland")
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Adjust tone parameters:**
+   - Use the 8 sliders to set tone percentages (0-100%) for:
+     - Friendly
+     - Formal
+     - Fantastical
+     - Mysterious
+     - Enthusiastic
+     - Serious
+     - Whimsical
+     - Dramatic
 
-## Deploy on Vercel
+5. **Generate text:**
+   - Click "Generate Text" to create text matching your tone specifications
+   - The generated text will appear below the button
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## How It Works
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app sends your tone parameters and base text to the LLM API with a prompt like:
+
+```
+Generate text with the following tone parameters: friendly: 20%, formal: 80%, fantastical: 50%, mysterious: 30%, enthusiastic: 60%, serious: 40%, whimsical: 70%, dramatic: 90%
+
+Task: Describe the nation of Scotland
+
+Please write a response that matches these tone specifications as closely as possible.
+```
+
+The AI then generates text that attempts to match the specified tone percentages.
+
+## Security Note
+
+Your API key is sent directly to the AI provider's API and is not stored anywhere. Each request includes your API key in the headers. For production use, consider implementing server-side API key storage.
+
+## Technology Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- React
+- Vanilla CSS (no Tailwind or other frameworks)
+- OpenAI GPT-4 API or Anthropic Claude Sonnet 4.5 API

@@ -1,12 +1,97 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: oklch(94.823% 0.00795 98.993);
+  --foreground: oklch(20.46% 0 none);
+  --accent: oklch(34.559% 0.19272 284.928);
+  --unit: 1rem;
+
+  /* Font weights */
+  --fw-bold: 800;
+  --fw-semibold: 600;
+  --fw-medium: 500;
+  --fw-base: 400;
+  --fw-light: 300;
+
+  /* Colors */
+  --border-color: #ddd;
+  --surface: color-mix(in oklab, var(--background) 95%, var(--foreground));
+  --text-primary: var(--foreground);
+  --text-secondary: color-mix(
+    in oklab,
+    var(--foreground) 70%,
+    var(--background)
+  );
+
+  /* Spacing */
+  --space-xxs: calc(var(--unit) / 8);
+  --space-xs: calc(var(--unit) / 4);
+  --space-sm: calc(var(--unit) / 2);
+  --space-md: calc(var(--unit) * 0.75);
+  --space-base: var(--unit);
+  --space-lg: calc(var(--unit) * 1.25);
+  --space-xl: calc(var(--unit) * 1.5);
+  --space-xxl: calc(var(--unit) * 2);
+
+  /* Border radius */
+  --radius-sm: calc(var(--unit) * 0.1875);
+  --radius-md: calc(var(--unit) * 0.25);
+  --radius-lg: calc(var(--unit) * 0.375);
+  --radius-xl: calc(var(--unit) * 0.5);
+
+  /* Border */
+  --border-width: calc(var(--unit) / 16);
+
+  /* Font sizes */
+  --font-size-xs: calc(var(--unit) * 0.75);
+  --font-size-sm: calc(var(--unit) * 0.875);
+  --font-size-base: var(--unit);
+  --font-size-lg: calc(var(--unit) * 1.125);
+  --font-size-xl: calc(var(--unit) * 1.5);
+
+  /* Line height */
+  --line-height: 1.6;
+
+  /* Transitions */
+  --transition-fast: 0.2s;
+  --transition-super-fast: 0.1s;
+
+  /* Shadows */
+  --shadow-lg: 0 calc(var(--unit) * 0.625) calc(var(--unit) * 2.5)
+    rgba(0, 0, 0, 0.2);
+
+  /* Slider */
+  --slider-track-height: calc(var(--unit) * 0.375);
+  --slider-thumb-size: calc(var(--unit) * 1.125);
+
+  /* Warning colors */
+  --warning: oklch(57.977% 0.14709 50.929);
+  --warning-background: color-mix(
+    in oklab,
+    var(--warning) 10%,
+    var(--background)
+  );
+  --warning-border: color-mix(in oklab, var(--warning) 30%, var(--background));
+  --warning-text: var(--warning);
+
+  /* Success colors */
+  --success: oklch(52.786% 0.17321 142.478);
+  --success-background: color-mix(
+    in oklab,
+    var(--success) 10%,
+    var(--background)
+  );
+  --success-border: color-mix(in oklab, var(--success) 30%, var(--background));
+  --success-text: var(--success);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: oklch(26.97% 0.0015 17.25);
+    --foreground: oklch(96.3% 0.0296 94.34);
+    --input-bg: #1a1a1a;
+    --warning-bg: #422006;
+    --warning-border: #78350f;
+    --warning-text: #fef3c7;
+    --accent: oklch(52.916% 0.19276 294.311);
   }
 }
 
@@ -17,11 +102,16 @@ body {
 }
 
 body {
+  --ff-title: var(--font-funnel-display);
+  --ff-body: var(--font-funnel-sans);
+  --ff-mono: var(--font-courier-prime);
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--ff-body), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-size: var(--unit);
 }
 
 * {
@@ -30,9 +120,44 @@ body {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--ff-title), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.05ch;
+  margin: 0;
+}
+h1 {
+  font-size: calc(var(--font-size-base) * 4);
+}
+h2 {
+  font-size: calc(var(--font-size-base) * 3);
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 2);
+}
+h4 {
+  font-size: calc(var(--font-size-base) * 1.5);
+}
+h5 {
+  font-size: calc(var(--font-size-base) * 1.25);
+}
+h6 {
+  font-size: calc(var(--font-size-base) * 1);
+}
+
 a {
   color: inherit;
   text-decoration: none;
+}
+
+input {
+  accent-color: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {
