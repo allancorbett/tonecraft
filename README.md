@@ -1,6 +1,6 @@
-# Tone Text Generator
+# Tonecraft
 
-A Next.js application that generates text with customizable tone parameters using OpenAI or Claude AI APIs.
+A Next.js application that generates text with customisable tone parameters using OpenAI or Claude AI APIs.
 
 ## Features
 
@@ -75,5 +75,5 @@ Your API key is sent directly to the AI provider's API and is not stored anywher
 - Next.js 16 (App Router)
 - TypeScript
 - React
-- Vanilla CSS (no Tailwind or other frameworks)
+- Vanilla CSS
 - OpenAI GPT-4 API or Anthropic Claude Sonnet 4.5 API

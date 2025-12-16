@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A Next.js 16 (App Router) application that generates text with customizable tone parameters using OpenAI or Anthropic APIs. Users adjust 8 tone sliders (friendly, formal, fantastical, mysterious, enthusiastic, serious, whimsical, dramatic) to shape the AI's output style.
+A Next.js 16 (App Router) application that generates text with customisable tone parameters using OpenAI or Anthropic APIs. Users adjust 8 tone sliders (friendly, formal, fantastical, mysterious, enthusiastic, serious, whimsical, dramatic) to shape the AI's output style.
 
 ## Development Commands
 
