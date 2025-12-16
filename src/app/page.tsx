@@ -1,78 +1,45 @@
 "use client";
 
 import { HistoryItem, ToneParameters } from "@/app/types";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import Button from "./components/Button";
 import GeneratedOutput from "./components/GeneratedOutput";
 import HistoryPanel from "./components/HistoryPanel";
 import SettingsDialog from "./components/SettingsDialog";
 import ToneRadar from "./components/ToneRadar";
 import ToneSliders from "./components/ToneSliders";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 import styles from "./page.module.css";
 
 export default function Home() {
-  const [toneParams, setToneParams] = useState<ToneParameters>({
-    friendly: 50,
-    formal: 50,
-    fantastical: 50,
-    mysterious: 50,
-    enthusiastic: 50,
-    serious: 50,
-    whimsical: 50,
-    dramatic: 50,
-  });
+  const [toneParams, setToneParams] = useLocalStorage<ToneParameters>(
+    "toneParams",
+    {
+      friendly: 50,
+      formal: 50,
+      fantastical: 50,
+      mysterious: 50,
+      enthusiastic: 50,
+      serious: 50,
+      whimsical: 50,
+      dramatic: 50,
+    }
+  );
+
+  const [generatedText, setGeneratedText] = useLocalStorage("generatedText", "");
+  const [apiProvider, setApiProvider] = useLocalStorage<"openai" | "claude">(
+    "apiProvider",
+    "openai"
+  );
+  const [apiKey, setApiKey] = useLocalStorage("apiKey", "");
+  const [history, setHistory] = useLocalStorage<HistoryItem[]>("history", []);
 
   const [inputText, setInputText] = useState("Describe the nation of Scotland");
-  const [generatedText, setGeneratedText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [apiProvider, setApiProvider] = useState<"openai" | "claude">("openai");
-  const [apiKey, setApiKey] = useState("");
   const [apiKeyError, setApiKeyError] = useState("");
   const [isValidatingKey, setIsValidatingKey] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
-  const [history, setHistory] = useState<HistoryItem[]>([]);
-
-  // Load from localStorage on mount
-  useEffect(() => {
-    const savedApiKey = localStorage.getItem("apiKey");
-    const savedApiProvider = localStorage.getItem("apiProvider");
-    const savedToneParams = localStorage.getItem("toneParams");
-    const savedGeneratedText = localStorage.getItem("generatedText");
-    const savedHistory = localStorage.getItem("history");
-
-    if (savedApiKey) setApiKey(savedApiKey);
-    if (savedApiProvider)
-      setApiProvider(savedApiProvider as "openai" | "claude");
-    if (savedToneParams) setToneParams(JSON.parse(savedToneParams));
-    if (savedGeneratedText) setGeneratedText(savedGeneratedText);
-    if (savedHistory) setHistory(JSON.parse(savedHistory));
-
-    // Open settings if no API key is configured
-    if (!savedApiKey) {
-      setIsSettingsOpen(false);
-    }
-  }, []);
-
-  // Save to localStorage
-  useEffect(() => {
-    localStorage.setItem("apiKey", apiKey);
-  }, [apiKey]);
-
-  useEffect(() => {
-    localStorage.setItem("apiProvider", apiProvider);
-  }, [apiProvider]);
-
-  useEffect(() => {
-    localStorage.setItem("toneParams", JSON.stringify(toneParams));
-  }, [toneParams]);
-
-  useEffect(() => {
-    localStorage.setItem("generatedText", generatedText);
-  }, [generatedText]);
-
-  useEffect(() => {
-    localStorage.setItem("history", JSON.stringify(history));
-  }, [history]);
 
   const validateApiKey = (
     key: string,
@@ -256,13 +223,13 @@ export default function Home() {
           />
         </div>
 
-        <button
+        <Button
           className={styles.button}
           onClick={handleGenerate}
           disabled={isLoading}
         >
           {isLoading ? "Generating..." : "Craft text"}
-        </button>
+        </Button>
 
         {generatedText && (
           <div className={styles.output}>

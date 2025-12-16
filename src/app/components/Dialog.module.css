@@ -1,0 +1,67 @@
+@keyframes dialog {
+  from {
+    opacity: 0.7;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.dialog {
+  will-change: auto;
+  background-color: var(--background);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  margin-block: 1rem;
+  margin-inline-start: auto;
+  margin-inline-end: 1rem;
+  block-size: calc(100vh - var(--space-xl) * 2);
+  max-inline-size: 60ch;
+  opacity: 0;
+
+  &[open] {
+    animation: dialog var(--transition-super-fast) ease-in-out forwards;
+    backdrop-filter: blur(var(--unit));
+  }
+
+  &::backdrop {
+    background-color: color-mix(in oklab, var(--background) 90%, transparent);
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-base);
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg);
+  border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: calc(var(--unit) * 2);
+  cursor: pointer;
+  color: var(--text-primary);
+  width: calc(var(--unit) * 2);
+  height: calc(var(--unit) * 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
