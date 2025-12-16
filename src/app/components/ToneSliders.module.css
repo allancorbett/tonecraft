@@ -1,7 +1,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xxl);
+  gap: var(--space-xl);
   padding-block: var(--space-xl);
   background-color: var(--background);
   border-radius: var(--radius-xl);
@@ -23,8 +23,8 @@
 
   .dot {
     display: inline-block;
-    width: var(--font-size-lg);
-    height: var(--font-size-lg);
+    width: var(--font-size-xs);
+    height: var(--font-size-xs);
     border-radius: 50%;
     flex-shrink: 0;
   }

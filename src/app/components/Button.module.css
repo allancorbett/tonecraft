@@ -1,7 +1,7 @@
 .button {
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-lg);
-  font-family: inherit;
+  font-family: var(--ff-title);
   font-size: var(--font-size-sm);
   font-weight: var(--fw-medium);
   cursor: pointer;

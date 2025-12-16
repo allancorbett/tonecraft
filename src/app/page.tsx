@@ -26,7 +26,10 @@ export default function Home() {
     }
   );
 
-  const [generatedText, setGeneratedText] = useLocalStorage("generatedText", "");
+  const [generatedText, setGeneratedText] = useLocalStorage(
+    "generatedText",
+    ""
+  );
   const [apiProvider, setApiProvider] = useLocalStorage<"openai" | "claude">(
     "apiProvider",
     "openai"
@@ -201,35 +204,38 @@ export default function Home() {
         />
       </header>
       <main className={styles.main}>
-        <div className={styles.prompt}>
-          <label htmlFor="inputText">Enter the text to be fine-tuned</label>
-          <textarea
-            id="inputText"
-            value={inputText}
-            onChange={(e) => setInputText(e.target.value)}
-            rows={3}
-          />
-        </div>
+        <section className={styles.form}>
+          <div className={styles.prompt}>
+            <label htmlFor="inputText">Enter the text to be fine-tuned</label>
+            <textarea
+              id="inputText"
+              value={inputText}
+              onChange={(e) => setInputText(e.target.value)}
+              rows={3}
+            />
+          </div>
 
-        <div className={styles.sliders}>
-          <h3>Tonal Adjustments</h3>
-          <ToneSliders
-            toneParams={toneParams}
-            onSliderChange={handleSliderChange}
-          />
-          <ToneRadar
-            toneParams={toneParams}
-            onSliderChange={handleSliderChange}
-          />
-        </div>
+          <div className={styles.sliders}>
+            <h3>Tonal Adjustments</h3>
+            <ToneSliders
+              toneParams={toneParams}
+              onSliderChange={handleSliderChange}
+            />
+            <ToneRadar
+              toneParams={toneParams}
+              onSliderChange={handleSliderChange}
+            />
+          </div>
 
-        <Button
-          className={styles.button}
-          onClick={handleGenerate}
-          disabled={isLoading}
-        >
-          {isLoading ? "Generating..." : "Craft text"}
-        </Button>
+          <Button
+            className={styles.button}
+            variant="primary"
+            onClick={handleGenerate}
+            disabled={isLoading}
+          >
+            {isLoading ? "Generating..." : "Craft text"}
+          </Button>
+        </section>
 
         {generatedText && (
           <div className={styles.output}>
