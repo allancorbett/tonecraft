@@ -85,14 +85,6 @@
     background-color: var(--background);
     border-radius: var(--radius-xl);
     border: var(--border-width) solid var(--border-color);
-
-    p {
-      font-size: var(--font-size-base);
-      line-height: var(--line-height);
-      color: var(--text-primary);
-      white-space: pre-wrap;
-      margin: 0;
-    }
   }
 
   @media (max-width: 600px) {
