@@ -30,6 +30,11 @@
         gap: 0 var(--space-xl);
       }
     }
+    .headerActions {
+      display: flex;
+      gap: var(--space-base);
+      align-items: center;
+    }
     @media (width > 600px) {
       flex-direction: row;
       justify-content: space-between;
@@ -97,9 +102,14 @@
   .sliders {
     display: grid;
     grid-template-columns: 100%;
+    gap: var(--space-base);
     h3 {
       grid-column: 1/-1;
     }
+    .presets {
+      grid-column: 1/-1;
+    }
+
     @media (width > 700px) {
       grid-template-columns: 1fr 1fr;
     }

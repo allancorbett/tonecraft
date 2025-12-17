@@ -1,31 +1,26 @@
 "use client";
 
+import Button from "@/app/components/Button";
+import GeneratedOutput from "@/app/components/GeneratedOutput";
+import HistoryPanel from "@/app/components/HistoryPanel";
+import SettingsDialog from "@/app/components/SettingsDialog";
+import TonePresets from "@/app/components/TonePresets";
+import ToneRadar from "@/app/components/ToneRadar";
+import ToneSliders from "@/app/components/ToneSliders";
+import { useApiKeyValidation } from "@/app/hooks/useApiKeyValidation";
+import { useLocalStorage } from "@/app/hooks/useLocalStorage";
+import { DEFAULT_INPUT, DEFAULT_TONE_PARAMS } from "@/app/lib/constants";
+import { generateExampleHistory } from "@/app/lib/exampleData";
 import { HistoryItem, ToneParameters } from "@/app/types";
 import { useState } from "react";
-import Button from "./components/Button";
-import GeneratedOutput from "./components/GeneratedOutput";
-import HistoryPanel from "./components/HistoryPanel";
-import SettingsDialog from "./components/SettingsDialog";
-import ToneRadar from "./components/ToneRadar";
-import ToneSliders from "./components/ToneSliders";
-import { useLocalStorage } from "./hooks/useLocalStorage";
 import styles from "./page.module.css";
 
 export default function Home() {
+  // Persisted state
   const [toneParams, setToneParams] = useLocalStorage<ToneParameters>(
     "toneParams",
-    {
-      friendly: 50,
-      formal: 50,
-      fantastical: 50,
-      mysterious: 50,
-      enthusiastic: 50,
-      serious: 50,
-      whimsical: 50,
-      dramatic: 50,
-    }
+    DEFAULT_TONE_PARAMS
   );
-
   const [generatedText, setGeneratedText] = useLocalStorage(
     "generatedText",
     ""
@@ -37,38 +32,24 @@ export default function Home() {
   const [apiKey, setApiKey] = useLocalStorage("apiKey", "");
   const [history, setHistory] = useLocalStorage<HistoryItem[]>("history", []);
 
-  const [inputText, setInputText] = useState("Describe the nation of Scotland");
+  // Local state
+  const [inputText, setInputText] = useState(DEFAULT_INPUT);
   const [isLoading, setIsLoading] = useState(false);
-  const [apiKeyError, setApiKeyError] = useState("");
-  const [isValidatingKey, setIsValidatingKey] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
-  const validateApiKey = (
-    key: string,
-    provider: "openai" | "claude"
-  ): string => {
-    if (!key.trim()) {
-      return "";
-    }
+  // API key validation hook
+  const {
+    apiKeyError,
+    isValidatingKey,
+    validateApiKey: validateApiKeyAsync,
+    handleApiKeyChange: handleApiKeyChangeValidation,
+    setApiKeyError,
+  } = useApiKeyValidation();
 
-    if (provider === "openai") {
-      if (!key.startsWith("sk-")) {
-        return "OpenAI API keys should start with 'sk-'";
-      }
-    } else if (provider === "claude") {
-      if (!key.startsWith("sk-ant-")) {
-        return "Anthropic API keys should start with 'sk-ant-'";
-      }
-    }
-
-    return "";
-  };
-
+  // Event handlers
   const handleApiKeyChange = (key: string) => {
-    setApiKey(key);
-    const error = validateApiKey(key, apiProvider);
-    setApiKeyError(error);
+    handleApiKeyChangeValidation(key, apiProvider, setApiKey);
   };
 
   const handleProviderChange = (provider: "openai" | "claude") => {
@@ -78,52 +59,18 @@ export default function Home() {
   };
 
   const handleApiKeyBlur = async () => {
-    if (!apiKey.trim()) {
-      setApiKeyError("");
-      return;
-    }
-
-    // First check format
-    const formatError = validateApiKey(apiKey, apiProvider);
-    if (formatError) {
-      setApiKeyError(formatError);
-      return;
-    }
-
-    // Then validate with actual API call
-    setIsValidatingKey(true);
-    setApiKeyError("");
-
-    try {
-      const response = await fetch("/api/validate-key", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          apiKey,
-          apiProvider,
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!data.valid) {
-        setApiKeyError(data.error || "Invalid API key");
-      } else {
-        // Close the settings dialog on successful validation
-        setIsSettingsOpen(false);
-      }
-    } catch (error) {
-      console.error("Error validating API key:", error);
-      setApiKeyError("Failed to validate API key");
-    } finally {
-      setIsValidatingKey(false);
+    const isValid = await validateApiKeyAsync(apiKey, apiProvider);
+    if (isValid) {
+      setIsSettingsOpen(false);
     }
   };
 
   const handleSliderChange = (key: keyof ToneParameters, value: number) => {
     setToneParams((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handlePresetSelect = (presetParams: ToneParameters) => {
+    setToneParams(presetParams);
   };
 
   const handleLoadHistoryItem = (item: HistoryItem) => {
@@ -135,6 +82,24 @@ export default function Home() {
 
   const handleDeleteHistoryItem = (id: string) => {
     setHistory((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const handleLoadExamples = () => {
+    const examples = generateExampleHistory();
+    const randomExample = examples[Math.floor(Math.random() * examples.length)];
+    setHistory(examples);
+    setInputText(randomExample.inputText);
+    setToneParams(randomExample.toneParams);
+    setGeneratedText(randomExample.generatedText);
+    setIsHistoryOpen(true);
+  };
+
+  const handleClearHistory = () => {
+    setGeneratedText("");
+    setInputText(DEFAULT_INPUT);
+    setToneParams(DEFAULT_TONE_PARAMS);
+    setHistory([]);
+    setIsHistoryOpen(false);
   };
 
   const handleGenerate = async () => {
@@ -191,17 +156,28 @@ export default function Home() {
           <h1>Tonecraft</h1>
           <span className={styles.tag}>Fine-tune how your writing sounds</span>
         </span>
-        <SettingsDialog
-          apiProvider={apiProvider}
-          apiKey={apiKey}
-          apiKeyError={apiKeyError}
-          isValidatingKey={isValidatingKey}
-          isOpen={isSettingsOpen}
-          onOpenChange={setIsSettingsOpen}
-          onProviderChange={handleProviderChange}
-          onApiKeyChange={handleApiKeyChange}
-          onApiKeyBlur={handleApiKeyBlur}
-        />
+        <div className={styles.headerActions}>
+          {history.length > 0 ? (
+            <Button variant="danger" onClick={handleClearHistory}>
+              Clear History
+            </Button>
+          ) : (
+            <Button variant="secondary" onClick={handleLoadExamples}>
+              Load Examples
+            </Button>
+          )}
+          <SettingsDialog
+            apiProvider={apiProvider}
+            apiKey={apiKey}
+            apiKeyError={apiKeyError}
+            isValidatingKey={isValidatingKey}
+            isOpen={isSettingsOpen}
+            onOpenChange={setIsSettingsOpen}
+            onProviderChange={handleProviderChange}
+            onApiKeyChange={handleApiKeyChange}
+            onApiKeyBlur={handleApiKeyBlur}
+          />
+        </div>
       </header>
       <main className={`${styles.main} ${generatedText ? "has-output" : null}`}>
         <section className={styles.form}>
@@ -217,6 +193,9 @@ export default function Home() {
 
           <div className={styles.sliders}>
             <h3>Tonal Adjustments</h3>
+            <div className={styles.presets}>
+              <TonePresets onPresetSelect={handlePresetSelect} />
+            </div>
             <ToneSliders
               toneParams={toneParams}
               onSliderChange={handleSliderChange}
@@ -244,6 +223,7 @@ export default function Home() {
             ) : (
               <GeneratedOutput generatedText={generatedText} />
             )}
+
             <HistoryPanel
               history={history}
               isOpen={isHistoryOpen}

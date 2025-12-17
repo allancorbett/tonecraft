@@ -25,4 +25,12 @@ interface HistoryItem {
   generatedText: string;
 }
 
-export type { RequestBody, ToneParameters, HistoryItem };
+interface TonePreset {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  toneParams: ToneParameters;
+}
+
+export type { RequestBody, ToneParameters, HistoryItem, TonePreset };
