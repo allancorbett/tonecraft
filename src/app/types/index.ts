@@ -17,6 +17,10 @@ interface RequestBody {
 }
 
 interface HistoryItem {
+  preset?: {
+    name: string;
+    icon: string;
+  };
   id: string;
   timestamp: number;
   inputText: string;
@@ -33,4 +37,4 @@ interface TonePreset {
   toneParams: ToneParameters;
 }
 
-export type { RequestBody, ToneParameters, HistoryItem, TonePreset };
+export type { HistoryItem, RequestBody, ToneParameters, TonePreset };

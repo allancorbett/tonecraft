@@ -85,6 +85,10 @@ export function generateExampleHistory(): HistoryItem[] {
         toneParams: preset.toneParams,
         apiProvider: presetIndex % 2 === 0 ? "openai" : "claude",
         generatedText: response,
+        preset: {
+          name: preset.name,
+          icon: preset.icon,
+        },
       });
     });
   });

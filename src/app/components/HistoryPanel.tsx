@@ -1,5 +1,5 @@
-import { HistoryItem } from "@/app/types";
 import { formatDate, truncateText } from "@/app/lib/utils";
+import { HistoryItem } from "@/app/types";
 import Button from "./Button";
 import Dialog from "./Dialog";
 import styles from "./HistoryPanel.module.css";
@@ -20,7 +20,6 @@ export default function HistoryPanel({
   isOpen,
   onOpenChange,
 }: HistoryPanelProps) {
-
   if (history.length === 0) return null;
 
   return (
@@ -45,6 +44,12 @@ export default function HistoryPanel({
                 <span className={styles.provider}>{item.apiProvider}</span>
               </header>
               <article>
+                {item.preset && (
+                  <span className={styles.preset}>
+                    <span className={styles.icon}>{item.preset.icon}</span>
+                    <span className={styles.name}>{item.preset.name}</span>
+                  </span>
+                )}
                 <p>{truncateText(item.inputText)}</p>
               </article>
               <footer>
