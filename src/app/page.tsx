@@ -203,7 +203,7 @@ export default function Home() {
           onApiKeyBlur={handleApiKeyBlur}
         />
       </header>
-      <main className={styles.main}>
+      <main className={`${styles.main} ${generatedText ? "has-output" : null}`}>
         <section className={styles.form}>
           <div className={styles.prompt}>
             <label htmlFor="inputText">Enter the text to be fine-tuned</label>

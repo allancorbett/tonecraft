@@ -10,7 +10,7 @@
 .tone {
   display: flex;
   flex-direction: column;
-  gap: var(--space-base);
+  gap: var(--space-sm);
 
   label {
     font-weight: var(--fw-medium);
@@ -23,14 +23,14 @@
 
   .dot {
     display: inline-block;
-    width: var(--font-size-xs);
-    height: var(--font-size-xs);
+    inline-size: var(--font-size-xs);
+    block-size: var(--font-size-xs);
     border-radius: 50%;
     flex-shrink: 0;
   }
 
   input[type="range"] {
-    width: 100%;
+    inline-size: 100%;
     -webkit-appearance: none;
     appearance: none;
     background: transparent;
@@ -39,8 +39,8 @@
 
     /* WebKit (Chrome, Safari, Edge) - Track */
     &::-webkit-slider-runnable-track {
-      width: 100%;
-      height: var(--slider-track-height);
+      inline-size: 100%;
+      block-size: var(--slider-track-height);
       border-radius: var(--radius-sm);
       background: var(--border-color);
     }
@@ -49,8 +49,8 @@
     &::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: var(--slider-thumb-size);
-      height: var(--slider-thumb-size);
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
       border-radius: 50%;
       background: var(--accent);
       cursor: pointer;
@@ -61,8 +61,8 @@
 
     /* Firefox - Track */
     &::-moz-range-track {
-      width: 100%;
-      height: var(--slider-track-height);
+      inline-size: 100%;
+      block-size: var(--slider-track-height);
       border-radius: var(--radius-sm);
       background: var(--border-color);
       border: none;
@@ -70,8 +70,8 @@
 
     /* Firefox - Thumb */
     &::-moz-range-thumb {
-      width: var(--slider-thumb-size);
-      height: var(--slider-thumb-size);
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
       border-radius: 50%;
       background: var(--accent);
       cursor: pointer;

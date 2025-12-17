@@ -6,7 +6,7 @@
 
 .svg {
   display: block;
-  width: 100%;
+  inline-size: 100%;
 }
 
 .gridCircle {

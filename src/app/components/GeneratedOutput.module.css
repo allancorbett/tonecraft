@@ -109,7 +109,7 @@
 
   /* Tables */
   table {
-    width: 100%;
+    inline-size: 100%;
     border-collapse: collapse;
     margin-bottom: var(--space-base);
   }
@@ -137,8 +137,8 @@
 
   /* Images */
   img {
-    max-width: 100%;
-    height: auto;
+    max-inline-size: 100%;
+    block-size: auto;
     border-radius: var(--radius-md);
     margin: var(--space-base) 0;
   }

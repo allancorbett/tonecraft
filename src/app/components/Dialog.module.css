@@ -15,11 +15,11 @@
   border: none;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
-  margin-block: 1rem;
+  margin-block: var(--unit);
   margin-inline-start: auto;
-  margin-inline-end: 1rem;
-  block-size: calc(100vh - var(--space-xl) * 2);
-  max-inline-size: 60ch;
+  margin-inline-end: var(--unit);
+  block-size: calc(100dvh - var(--unit) * 2);
+  inline-size: clamp(100px, 60ch, (calc(100dvw - var(--unit) * 2)));
   opacity: 0;
 
   &[open] {
@@ -36,7 +36,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-base);
-  height: 100%;
+  block-size: 100%;
 }
 
 .header {
@@ -47,14 +47,14 @@
   border-bottom: var(--border-width) solid var(--border-color);
 }
 
-.closeButton {
+.close {
   background: none;
   border: none;
   font-size: calc(var(--unit) * 2);
   cursor: pointer;
   color: var(--text-primary);
-  width: calc(var(--unit) * 2);
-  height: calc(var(--unit) * 2);
+  inline-size: calc(var(--unit) * 2);
+  block-size: calc(var(--unit) * 2);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -24,12 +24,17 @@ export default function Dialog({
 
   useEffect(() => {
     const dialog = dialogRef.current;
+    const html: HTMLElement | null = document.querySelector("html");
+
     if (!dialog) return;
 
     if (isOpen && !dialog.open) {
+      if (html) html.style.overflow = "hidden";
       dialog.showModal();
     } else if (!isOpen && dialog.open) {
       dialog.close();
+
+      if (html) html.style.overflow = "auto";
     }
   }, [isOpen]);
 
@@ -67,7 +72,7 @@ export default function Dialog({
             <header className={styles.header}>
               <h2>{title}</h2>
               <button
-                className={styles.closeButton}
+                className={styles.close}
                 onClick={handleClose}
                 aria-label="Close"
               >

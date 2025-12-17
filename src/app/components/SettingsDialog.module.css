@@ -35,8 +35,8 @@
     input[type="radio"] {
       cursor: pointer;
       position: absolute;
-      width: 1px;
-      height: 1px;
+      inline-size: 1px;
+      block-size: 1px;
       padding: 0;
       margin: -1px;
       overflow: hidden;
@@ -56,7 +56,7 @@
     }
 
     input[type="password"] {
-      width: 100%;
+      inline-size: 100%;
       padding: var(--space-md);
       font-size: var(--font-size-base);
       border: var(--border-width) solid var(--border-color);
